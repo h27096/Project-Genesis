@@ -25,14 +25,14 @@ room(0,0,29,29,'CENTRAL ATRIUM');
 room(0,-39,19,20,'ROBOTICS LABORATORY');
 room(38,0,20,20,'REACTOR CORE');
 room(-38,0,20,20,'DIRECTORATE');
-function wallsWithDoor(x,z,w,d,openingSide='south'){let wall=0.45,h=7;
-for(const side of ['north','south']){let zz=z+(side==='north'?-d/2:d/2);if(side===openingSide){box((w-5)/2,h,wall,x-(w+5)/4,h/2,zz,wallMat,scene,true);box((w-5)/2,h,wall,x+(w+5)/4,h/2,zz,wallMat,scene,true);box(5,2,wall,x,6,zz,wallMat)}else box(w,h,wall,x,h/2,zz,wallMat,scene,true)}
-for(const side of ['east','west']){let xx=x+(side==='east'?w/2:-w/2);if(side===openingSide){box(wall,h,(d-5)/2,xx,h/2,z-(d+5)/4,wallMat,scene,true);box(wall,h,(d-5)/2,xx,h/2,z+(d+5)/4,wallMat,scene,true);box(wall,2,5,xx,6,z,wallMat)}else box(wall,h,d,xx,h/2,z,wallMat,scene,true)}}
-wallsWithDoor(0,0,29,29,'north');wallsWithDoor(0,-39,19,20,'south');wallsWithDoor(38,0,20,20,'west');wallsWithDoor(-38,0,20,20,'east');
+function wallsWithDoor(x,z,w,d,openSides=['south']){let wall=0.45,h=7;
+for(const side of ['north','south']){let zz=z+(side==='north'?-d/2:d/2);if(openSides.includes(side)){box((w-5)/2,h,wall,x-(w+5)/4,h/2,zz,wallMat,scene,true);box((w-5)/2,h,wall,x+(w+5)/4,h/2,zz,wallMat,scene,true);box(5,2,wall,x,6,zz,wallMat)}else box(w,h,wall,x,h/2,zz,wallMat,scene,true)}
+for(const side of ['east','west']){let xx=x+(side==='east'?w/2:-w/2);if(openSides.includes(side)){box(wall,h,(d-5)/2,xx,h/2,z-(d+5)/4,wallMat,scene,true);box(wall,h,(d-5)/2,xx,h/2,z+(d+5)/4,wallMat,scene,true);box(wall,2,5,xx,6,z,wallMat)}else box(wall,h,d,xx,h/2,z,wallMat,scene,true)}}
+wallsWithDoor(0,0,29,29,['north','east','west']);wallsWithDoor(0,-39,19,20,['south']);wallsWithDoor(38,0,20,20,['west']);wallsWithDoor(-38,0,20,20,['east']);
 // Connect rooms with corridors aligned through five-meter openings.
 function corridorX(x,z,length){box(length,.25,7,x,-.13,z,floorMat);box(length,.28,7,x,6.95,z,darkMat);for(const zz of [-3.5,3.5])box(length,7,.35,x,3.5,z+zz,wallMat,scene,true);for(let xx=x-length/2+3;xx<x+length/2;xx+=6){box(2,.12,.5,xx,6.7,z,blueMat);light(xx,6.4,z,0x67cff4,2,7)}}
 function corridorZ(x,z,length){box(7,.25,length,x,-.13,z,floorMat);box(7,.28,length,x,6.95,z,darkMat);for(const xx of [-3.5,3.5])box(.35,7,length,x+xx,3.5,z,wallMat,scene,true);for(let zz=z-length/2+3;zz<z+length/2;zz+=6){box(.5,.12,2,x,6.7,zz,blueMat);light(x,6.4,zz,0x67cff4,2,7)}}
-corridorZ(0,-24.5,11);corridorX(24.5,0,11);corridorX(-24.5,0,11);
+corridorZ(0,-21.75,14.5);corridorX(21.25,0,13.5);corridorX(-21.25,0,13.5);
 // The doors automatically open when approached.
 function door(x,z,axis){const g=new THREE.Group();g.position.set(x,0,z);scene.add(g);const a=box(axis==='x'?2.35:.22,4.2,axis==='x'?.22:2.35,axis==='x'?-1.19:0,2.1,axis==='x'?0:-1.19,glassMat,g);const b=box(axis==='x'?2.35:.22,4.2,axis==='x'?.22:2.35,axis==='x'?1.19:0,2.1,axis==='x'?0:1.19,glassMat,g);doors.push({g,a,b,axis,open:0,baseA:a.position.clone(),baseB:b.position.clone()})}
 door(0,-14.5,'x');door(0,-29,'x');door(14.5,0,'z');door(28,0,'z');door(-14.5,0,'z');door(-28,0,'z');
